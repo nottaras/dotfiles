@@ -7,12 +7,16 @@ Personal macOS configuration managed with [GNU Stow](https://www.gnu.org/softwar
 - `amethyst/` — Amethyst window manager config
 - `aws/` — AWS CLI config
 - `brew/` — Homebrew packages, casks, and taps
+- `bruno/` — Bruno API collections (`~/.bruno`). Secrets are in a `.env` file in each collection. Git ignores these files.
 - `claude/` — Claude settings
 - `config/` — `~/.config` (nvim, karabiner, linearmouse, starship)
 - `git/` — gitconfig
 - `idea/` — IntelliJ IDEA keymap
 - `mac-library/` — macOS Library (Amethyst, Bruno, Ghostty, Vimari)
 - `obsidian/` — Obsidian vault config
+  - `shared/` — config for all vaults (settings, plugins, plugin settings, themes, snippets)
+  - `vaults/<name>/` — config for one vault (enabled community plugins, bookmarks)
+  - `link.sh` — links `shared/` and `vaults/<name>/` into each vault's `.obsidian` folder
 - `sdkman/` — SDKMAN config
 - `shell/` — zshrc, scripts (claude quick ask, work launcher)
 - `vimium/` — Vimium exported options
@@ -52,10 +56,17 @@ brew bundle --file ~/.dotfiles/brew/brewfile
 
 # Symlink configs
 cd ~/.dotfiles
-stow amethyst aws brew claude config git mac-library sdkman shell
+stow amethyst aws brew bruno claude config git mac-library sdkman shell
 
-# Obsidian (symlink manually into vault)
-ln -sf ~/.dotfiles/obsidian/.obsidian ~/Obsidian/Vault/.obsidian
+# Bruno secrets — not in git. Create these files with values from your password manager:
+#   ~/.bruno/CRB/.env        AUTH_PASSWORD='...'
+#   ~/.bruno/CRB Arix/.env   AUTH_PASSWORD_STG='...'  AUTH_PASSWORD_PRD='...'
+# Run the "Auth" request first. It saves the token to the {{accessToken}} variable.
+
+# Obsidian — close Obsidian first. Links each vault in obsidian/vaults/ at ~/Obsidian/<name>.
+# Add a new vault:  ~/.dotfiles/obsidian/link.sh ~/Obsidian/<name>
+# Run it again after Obsidian creates a new config file (for example hotkeys.json).
+~/.dotfiles/obsidian/link.sh
 
 # IntelliJ IDEA keymap — symlink into the JetBrains config for the installed version
 # (replace 2026.1 with your current IntelliJ IDEA version)
