@@ -1,25 +1,22 @@
 {
+  "cleanupPeriodDays": 365,
   "attribution": {
     "commit": "",
-    "pr": ""
+    "pr": "",
+    "sessionUrl": false
   },
-  "model": "opus",
+  "statusLine": {
+    "type": "command",
+    "command": "~/.claude/statusline.sh"
+  },
   "enabledPlugins": {
     "context7@claude-plugins-official": true
   },
-  "effortLevel": "high",
   "outputStyle": "concise",
-  "theme": "auto",
-  "skipAutoPermissionPrompt": true,
-  "tui": "fullscreen",
+  "effortLevel": "xhigh",
   "voice": {
     "enabled": true,
     "mode": "hold"
   },
-  "verbose": false,
-  "voiceEnabled": true,
-  "statusLine": {
-    "type": "command",
-    "command": "~/.claude/statusline.sh"
-  }
+  "theme": "auto",
 }
