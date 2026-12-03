@@ -1,0 +1,40 @@
+info:
+  name: Ask with the simplest ChatModel call
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/s01/model"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "message": "Suggest a train from Warsaw to Berlin for a traveler who prefers daytime travel."
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test('Status is 200', function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test('Simple response has a string answer', function () {
+          const json = res.getBody();
+          expect(json).to.be.an('object');
+          expect(json).to.have.property('answer');
+          expect(json.answer).to.be.a('string');
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "WHY: This request reveals the convenience and information loss of a string call. HOW: Send one valid message; the server owns provider authentication."

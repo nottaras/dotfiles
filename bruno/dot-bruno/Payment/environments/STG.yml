@@ -1,0 +1,4 @@
+name: STG
+variables:
+  - name: po
+    value: ""

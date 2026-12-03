@@ -1,0 +1,11 @@
+info:
+  name: 99 Failure cases
+  type: folder
+  seq: 7
+
+request:
+  auth: inherit
+
+docs:
+  content: "WHY: Bad input should fail before provider cost and errors should retain a safe stable shape. HOW: Send invalid bodies and assert status and fields without snapshotting message prose."
+  type: text/markdown

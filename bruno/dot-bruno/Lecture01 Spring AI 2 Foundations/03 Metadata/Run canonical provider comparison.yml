@@ -1,0 +1,60 @@
+info:
+  name: Run canonical provider comparison
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/s03/metadata"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "message": "A traveler must go from Warsaw to Berlin, arrive before 18:00, avoid flying, and minimize total travel time. Recommend one option and explain the trade-off in no more than 120 words."
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test('Status is 200', function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test('Metadata response has all required properties', function () {
+          const json = res.getBody();
+          const required = ['answer', 'model', 'finishReason', 'promptTokens', 'completionTokens', 'reasoningTokens', 'totalTokens', 'cacheReadInputTokens', 'cacheWriteInputTokens', 'durationMs'];
+          expect(json).to.be.an('object');
+          required.forEach(function (name) { expect(json).to.have.property(name); });
+          expect(json.answer).to.be.a('string');
+          expect(json.model).to.be.a('string');
+          expect(json.finishReason === null || typeof json.finishReason === 'string', 'finishReason must be a string or null').to.be.true;
+        });
+        test('Standard token counters are JSON numbers', function () {
+          const json = res.getBody();
+          ['promptTokens', 'completionTokens', 'totalTokens'].forEach(function (name) {
+            expect(json[name], name + ' must be a number').to.be.a('number');
+          });
+        });
+        test('Optional token counters are JSON numbers or null', function () {
+          const json = res.getBody();
+          ['reasoningTokens', 'cacheReadInputTokens', 'cacheWriteInputTokens'].forEach(function (name) {
+            expect(json[name] === null || typeof json[name] === 'number', name + ' must be a number or null').to.be.true;
+          });
+        });
+        test('Application-observed duration is non-negative', function () {
+          const json = res.getBody();
+          expect(json.durationMs).to.be.a('number');
+          expect(json.durationMs).to.be.at.least(0);
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "WHY: The canonical prompt keeps application input stable while each provider retains its own tokenizer, accounting, and serving path. HOW: Inspect numeric standard usage, nullable reasoning/cache usage, and non-negative end-to-end duration; do not label duration as pure inference time."

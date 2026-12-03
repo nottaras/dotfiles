@@ -10,4 +10,7 @@ obsidian/**/workspace*.json
 
 **/lazy-lock.json
 
+# Bruno secrets
+bruno/**/.env*
+
 .claude

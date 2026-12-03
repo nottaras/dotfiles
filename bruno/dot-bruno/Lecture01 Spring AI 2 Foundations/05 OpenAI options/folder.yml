@@ -1,0 +1,11 @@
+info:
+  name: 05 OpenAI options
+  type: folder
+  seq: 6
+
+request:
+  auth: inherit
+
+docs:
+  content: "WHY: Multiple candidates demonstrate a capability worth deliberate provider coupling and possible added cost. HOW: Request a bounded candidate count and inspect every returned generation."
+  type: text/markdown

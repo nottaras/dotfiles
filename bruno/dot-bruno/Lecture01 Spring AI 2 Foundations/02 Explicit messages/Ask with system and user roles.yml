@@ -1,0 +1,41 @@
+info:
+  name: Ask with system and user roles
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/s02/messages"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "message": "Suggest a train from Warsaw to Berlin for a traveler who prefers daytime travel.",
+        "travelerName": "Alex"
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test('Status is 200', function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test('Message response has a string answer', function () {
+          const json = res.getBody();
+          expect(json).to.be.an('object');
+          expect(json).to.have.property('answer');
+          expect(json.answer).to.be.a('string');
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "WHY: The application—not the traveler—owns the assistant policy. HOW: Supply traveler data; the service builds ordered system and user messages."

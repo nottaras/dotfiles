@@ -14,6 +14,9 @@
 			"timeout": 0,
 			"oauth2": {
 				"useSystemBrowser": false
+			},
+			"clientCertificates": {
+				"certs": []
 			}
 		},
 		"font": {
@@ -63,13 +66,19 @@
 		"layout": {
 			"responsePaneOrientation": "horizontal"
 		},
+		"mockServer": {
+			"mode": "isolated",
+			"instances": []
+		},
 		"beta": {
-			"openapi-sync": false
+			"openapi-sync": false,
+			"mock-server": true
 		},
 		"onboarding": {
 			"hasLaunchedBefore": true,
 			"hasSeenWelcomeModal": true,
-			"lastSeenVersion": "4.0.0"
+			"lastSeenVersion": "4.4.0",
+			"hasSentFirstRequest": true
 		},
 		"general": {
 			"defaultLocation": "/Users/taraszadernovsky/.bruno",
@@ -124,15 +133,18 @@
 			"proxy": {
 				"auth": {}
 			}
+		},
+		"_migrations": {
+			"mockServerBetaOnByDefault": true
 		}
 	},
 	"themeMode": "system",
 	"themeBg": "#ffffff",
 	"window-bounds": {
 		"x": 0,
-		"y": 33,
-		"width": 1728,
-		"height": 1084
+		"y": 30,
+		"width": 2560,
+		"height": 1410
 	},
 	"maximized": true
 }

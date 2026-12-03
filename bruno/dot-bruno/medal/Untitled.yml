@@ -1,0 +1,19 @@
+info:
+  name: Untitled
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: https://medallion-loan-data.stg.ffamgcp.com/v1/products/cplus/cprs/report/data?date=2026-08-12
+  params:
+    - name: date
+      value: 2026-08-12
+      type: query
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

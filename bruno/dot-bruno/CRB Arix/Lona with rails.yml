@@ -1,0 +1,36 @@
+info:
+  name: Lona with rails
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: https://integration-crb-arix.stg.ffamgcp.com/test/loan-with-rails
+  body:
+    type: json
+    data: |-
+      {
+        "loan": {
+          "loanId": "test-loan-min-001",
+          "loanNumber": "LN-001",
+          "primaryAppId": "app-primary-001",
+          "product": "cplus",
+          "arixLoanId": "arix-loan-id"
+        },
+        "achRails": [
+          {
+            "rail_id": "rail-min-001",
+            "arix_loan_id": "arix-loan-id",
+            "disb_name": "D-0001",
+            "result_type": "REQUESTED"
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: true

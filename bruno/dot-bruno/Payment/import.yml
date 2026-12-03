@@ -1,0 +1,52 @@
+info:
+  name: import
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: https://ffam-po-payment-service.stg.ffamgcp.com/loan-advances/import
+  body:
+    type: multipart-form
+    data:
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/1_error_missing_required_column.csv
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/2_error_blank_header_column.csv
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/3_error_duplicate_header.csv
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/4_error_mixed_row_errors.csv
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/5_happy_path.csv
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/empty-sample.csv
+        disabled: true
+      - name: file
+        type: file
+        value:
+          - /Users/taraszadernovsky/Library/Application Support/JetBrains/IntelliJIdea2026.1/scratches/csv-import/wrong-format.txt
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

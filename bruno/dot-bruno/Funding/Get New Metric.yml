@@ -1,0 +1,15 @@
+info:
+  name: Get New Metric
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: https://ffam-po-funding-service.stg.ffamgcp.com/actuator/metrics/payops.cpr.draws.routed
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

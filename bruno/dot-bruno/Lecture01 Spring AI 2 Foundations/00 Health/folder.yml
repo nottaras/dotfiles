@@ -1,0 +1,11 @@
+info:
+  name: 00 Health
+  type: folder
+  seq: 1
+
+request:
+  auth: inherit
+
+docs:
+  content: "WHY: Confirm the Spring application is reachable before involving a probabilistic provider call. HOW: Run the health request and verify its stable JSON shape."
+  type: text/markdown

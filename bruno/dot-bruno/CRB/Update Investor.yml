@@ -1,0 +1,28 @@
+info:
+  name: Update Investor
+  type: http
+  seq: 5
+
+http:
+  method: PUT
+  url: https://lendingsandbox.crbcos.com/selling/api/loans/5ad9ca70-a5b6-4a3a-804c-b4ef00e543f4/investor
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "investorId": "80-CFTRUST",
+        "reason": "Testing investor change"
+      }
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

@@ -1,0 +1,48 @@
+info:
+  name: Ask with portable request-scoped options
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/s04/options"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "message": "Suggest a train from Warsaw to Berlin for a traveler who prefers daytime travel.",
+        "model": "gpt-4o-mini",
+        "temperature": 0.2,
+        "maxTokens": 200
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test('Status is 200', function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test('Portable-options response has the required shape', function () {
+          const json = res.getBody();
+          const required = ['answer', 'responseModel', 'requestedModel', 'requestedTemperature', 'requestedMaxTokens'];
+          expect(json).to.be.an('object');
+          required.forEach(function (name) { expect(json).to.have.property(name); });
+          expect(json.answer).to.be.a('string');
+          expect(json.responseModel).to.be.a('string');
+          expect(json.requestedModel).to.be.a('string');
+          expect(json.requestedTemperature).to.be.a('number');
+          expect(json.requestedMaxTokens).to.be.a('number');
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "WHY: Per-call options preserve shared model defaults and reveal requested versus provider-reported model values. HOW: Send all four required fields."

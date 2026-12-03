@@ -1,0 +1,22 @@
+info:
+  name: Get Arix
+  type: http
+  seq: 7
+
+http:
+  method: GET
+  url: https://arixapi.crbnj.net/LoanDetail/959a3965-0c14-4d9e-8e1b-b51300a05376?Fields=FundingAttempts,ProcessedRails,StatusUpdates,RequiredDocs,Attachments,ComplianceList
+  params:
+    - name: Fields
+      value: FundingAttempts,ProcessedRails,StatusUpdates,RequiredDocs,Attachments,ComplianceList
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

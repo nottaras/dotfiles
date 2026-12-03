@@ -1,0 +1,14 @@
+opencollection: 1.0.0
+
+info:
+  name: Lecture01 Spring AI 2 Foundations
+
+docs:
+  content: "WHY: Equivalent ticket-booking prompts make the progression from text to roles, metadata, portable options, and provider options visible without live coding. HOW: Select the Lecture01 Local environment, start the server, and run folders in numeric order. The collection asserts HTTP and JSON shape only; model prose and provider usage are intentionally not snapshots. Provider credentials remain on the server and are never stored here."
+  type: text/markdown
+bundled: false
+extensions:
+  bruno:
+    ignore:
+      - node_modules
+      - .git

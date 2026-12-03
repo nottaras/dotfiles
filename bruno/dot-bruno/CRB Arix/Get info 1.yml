@@ -1,0 +1,22 @@
+info:
+  name: Get info
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: https://integration-crb-arix.prd.ffamgcp.com/v1/list/loans/CPL01268449?include-arix-details=true
+  params:
+    - name: include-arix-details
+      value: "true"
+      type: query
+  auth:
+    type: bearer
+    token: "{{accessToken}}"
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+  forwardAuthorizationHeader: false

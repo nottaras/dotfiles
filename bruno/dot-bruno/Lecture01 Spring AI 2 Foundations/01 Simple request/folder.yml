@@ -1,0 +1,11 @@
+info:
+  name: 01 Simple request
+  type: folder
+  seq: 2
+
+request:
+  auth: inherit
+
+docs:
+  content: "WHY: Establish the smallest text-to-text ChatModel boundary and its limited response contract. HOW: Send the shared traveler prompt and inspect only the answer shape."
+  type: text/markdown

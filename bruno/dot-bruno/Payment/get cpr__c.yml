@@ -1,0 +1,15 @@
+info:
+  name: get cpr__c
+  type: http
+  seq: 2
+
+http:
+  method: GET
+  url: https://fdrops--stg.sandbox.my.salesforce.com/services/data/v57.0/sobjects/CPR__c/
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,56 @@
+info:
+  name: Ask for multiple OpenAI candidates
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/s05/openai-options"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "message": "Suggest a train from Warsaw to Berlin for a traveler who prefers daytime travel.",
+        "candidates": 2
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test('Status is 200', function () {
+          expect(res.getStatus()).to.equal(200);
+        });
+        test('OpenAI-options response has model, totalTokens, and generations', function () {
+          const json = res.getBody();
+          expect(json).to.be.an('object');
+          expect(json).to.have.property('model');
+          expect(json).to.have.property('totalTokens');
+          expect(json).to.have.property('generations');
+          expect(json.model).to.be.a('string');
+          expect(json.totalTokens).to.be.a('number');
+          expect(json.generations).to.be.an('array');
+        });
+        test('Every generation has index, text, and finishReason', function () {
+          const json = res.getBody();
+          json.generations.forEach(function (generation) {
+            expect(generation).to.have.property('index');
+            expect(generation).to.have.property('text');
+            expect(generation).to.have.property('finishReason');
+            expect(generation.index).to.be.a('number');
+            expect(generation.text).to.be.a('string');
+            expect(generation.finishReason === null || typeof generation.finishReason === 'string', 'finishReason must be a string or null').to.be.true;
+          });
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "WHY: Returning all candidates avoids discarding output that the application requested and may pay for. HOW: Ask for two candidates; assert their structure rather than wording."

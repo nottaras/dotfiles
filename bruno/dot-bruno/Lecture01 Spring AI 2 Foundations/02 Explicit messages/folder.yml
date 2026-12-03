@@ -1,0 +1,11 @@
+info:
+  name: 02 Explicit messages
+  type: folder
+  seq: 3
+
+request:
+  auth: inherit
+
+docs:
+  content: "WHY: Separate trusted application policy from untrusted traveler data with message roles. HOW: Send the same request plus an optional traveler name and observe the stable HTTP shape."
+  type: text/markdown

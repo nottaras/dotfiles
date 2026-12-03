@@ -1,0 +1,42 @@
+info:
+  name: Reject blank input
+  type: http
+  seq: 1
+
+http:
+  method: POST
+  url: "{{baseUrl}}/api/s01/model"
+  headers:
+    - name: Content-Type
+      value: application/json
+  body:
+    type: json
+    data: |-
+      {
+        "message": "   "
+      }
+  auth: inherit
+
+runtime:
+  scripts:
+    - type: after-response
+      code: |-
+        test('Status is 400', function () {
+          expect(res.getStatus()).to.equal(400);
+        });
+        test('Validation error has the common shape', function () {
+          const json = res.getBody();
+          ['timestamp', 'status', 'code', 'message'].forEach(function (name) { expect(json).to.have.property(name); });
+          expect(json.timestamp).to.be.a('string');
+          expect(json.status).to.be.a('number');
+          expect(json.code).to.be.a('string');
+          expect(json.message).to.be.a('string');
+        });
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
+
+docs: "WHY: Blank traveler text should be rejected before a model call. HOW: Send whitespace and inspect the common error envelope."
