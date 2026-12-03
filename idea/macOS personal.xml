@@ -31,6 +31,7 @@
   <action id="ReformatCode">
     <keyboard-shortcut first-keystroke="shift meta l" />
   </action>
+  <action id="RunAnything" />
   <action id="ShowPopupMenu">
     <keyboard-shortcut first-keystroke="alt m" />
   </action>
