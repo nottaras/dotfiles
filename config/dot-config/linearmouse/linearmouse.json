@@ -1,34 +1,23 @@
 {
-  "$schema" : "https:\/\/schema.linearmouse.app\/0.11.2",
+  "$schema" : "https:\/\/schema.linearmouse.app\/0.13.0",
   "schemes" : [
     {
       "buttons" : {
-        "gesture" : {
-          "actions" : {
-            "down" : "appExpose",
-            "left" : "missionControl.spaceLeft",
-            "right" : "missionControl.spaceRight",
-            "up" : "missionControl"
-          },
-          "enabled" : false,
-          "threshold" : 50,
-          "trigger" : {
-            "button" : 2
-          }
-        },
         "mappings" : [
           {
-            "action" : "missionControl",
-            "button" : {
-              "controlID" : 253,
-              "kind" : "logitechControl",
-              "productID" : 45088,
-              "serialNumber" : "9F27B27B591BA79D"
+            "outcomes" : {
+              "shortPress" : "media.mute"
             },
-            "command" : false,
-            "control" : false,
-            "option" : false,
-            "shift" : false
+            "trigger" : {
+              "input" : {
+                "button" : {
+                  "controlID" : 253,
+                  "kind" : "logitechControl",
+                  "productID" : 45088,
+                  "serialNumber" : "9F27B27B591BA79D"
+                }
+              }
+            }
           }
         ],
         "universalBackForward" : true
@@ -70,12 +59,14 @@
       "buttons" : {
         "mappings" : [
           {
-            "action" : "media.mute",
-            "button" : 3,
-            "command" : false,
-            "control" : false,
-            "option" : false,
-            "shift" : false
+            "outcomes" : {
+              "shortPress" : "media.mute"
+            },
+            "trigger" : {
+              "input" : {
+                "button" : 3
+              }
+            }
           }
         ]
       },
@@ -94,12 +85,14 @@
       "buttons" : {
         "mappings" : [
           {
-            "action" : "media.mute",
-            "button" : 3,
-            "command" : false,
-            "control" : false,
-            "option" : false,
-            "shift" : false
+            "outcomes" : {
+              "shortPress" : "media.mute"
+            },
+            "trigger" : {
+              "input" : {
+                "button" : 3
+              }
+            }
           }
         ]
       },
