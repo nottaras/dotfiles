@@ -4,7 +4,7 @@
   "userIgnoreFilters": null,
   "defaultViewMode": "preview",
   "livePreview": true,
-  "readableLineLength": false,
+  "readableLineLength": true,
   "showLineNumber": true,
   "strictLineBreaks": true,
   "attachmentFolderPath": "attachments",

@@ -3,10 +3,11 @@
 **/.idea
 
 # Obsidian
-obsidian/shared/plugins/*/*
-!obsidian/shared/plugins/*/data.json
-obsidian/shared/themes
+obsidian/dot-obsidian/plugins/*/*
+!obsidian/dot-obsidian/plugins/*/data.json
+obsidian/dot-obsidian/themes
 obsidian/**/workspace*.json
+obsidian/**/community-plugins.json
 
 **/lazy-lock.json
 

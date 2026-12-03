@@ -13,10 +13,7 @@ Personal macOS configuration managed with [GNU Stow](https://www.gnu.org/softwar
 - `git/` — gitconfig
 - `idea/` — IntelliJ IDEA keymap
 - `mac-library/` — macOS Library (Amethyst, Bruno, Ghostty, Vimari)
-- `obsidian/` — Obsidian vault config
-  - `shared/` — config for all vaults (settings, plugins, plugin settings, themes, snippets)
-  - `vaults/<name>/` — config for one vault (enabled community plugins, bookmarks)
-  - `link.sh` — links `shared/` and `vaults/<name>/` into each vault's `.obsidian` folder
+- `obsidian/` — one Obsidian config (`.obsidian`) for all vaults. Git ignores `community-plugins.json` and `workspace.json`.
 - `sdkman/` — SDKMAN config
 - `shell/` — zshrc, scripts (claude quick ask, work launcher)
 - `vimium/` — Vimium exported options
@@ -63,10 +60,11 @@ stow amethyst aws brew bruno claude config git mac-library sdkman shell
 #   ~/.bruno/CRB Arix/.env   AUTH_PASSWORD_STG='...'  AUTH_PASSWORD_PRD='...'
 # Run the "Auth" request first. It saves the token to the {{accessToken}} variable.
 
-# Obsidian — close Obsidian first. Links each vault in obsidian/vaults/ at ~/Obsidian/<name>.
-# Add a new vault:  ~/.dotfiles/obsidian/link.sh ~/Obsidian/<name>
-# Run it again after Obsidian creates a new config file (for example hotkeys.json).
-~/.dotfiles/obsidian/link.sh
+# Obsidian — close Obsidian first. Run once for each vault.
+# The vault must not have a .obsidian folder yet.
+# Then install and enable the community plugins (Settings → Community plugins).
+stow -t ~/Obsidian/Vault obsidian
+stow -t ~/Obsidian/Achieve obsidian
 
 # IntelliJ IDEA keymap — symlink into the JetBrains config for the installed version
 # (replace 2026.1 with your current IntelliJ IDEA version)
